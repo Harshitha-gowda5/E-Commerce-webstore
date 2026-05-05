@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> E-Commerce</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    min-height:100vh;
+}
+
+/* LOGIN PAGE */
+
+.login-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.login-box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    width:350px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.input-group{
+    margin-bottom:20px;
+    text-align:left;
+}
+
+.input-group input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.login-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#667eea,#764ba2);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    background:white;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    flex-wrap:wrap;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#667eea;
+}
+
+.search-box{
+    padding:8px 12px;
+    border-radius:20px;
+    border:1px solid #ccc;
+    outline:none;
+    width:250px;
+}
+
+.cart{
+    background:#667eea;
+    color:white;
+    padding:8px 15px;
+    border-radius:20px;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+    color:white;
+}
+
+/* PRODUCTS */
+
+.products{
+    padding:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.product-card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+}
+
+.product-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.price{
+    color:#764ba2;
+    font-weight:600;
+}
+
+.add-btn{
+    margin-top:10px;
+    padding:10px;
+    width:100%;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#667eea,#764ba2);
+    color:white;
+    cursor:pointer;
+}
+
+@media(max-width:600px){
+    .search-box{
+        width:100%;
+        margin-top:10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-container" id="loginPage">
+    <div class="login-box">
+        <h2>Welcome to WebStore</h2>
+        <div class="input-group">
+            <input type="email" id="email" placeholder="Enter email">
+        </div>
+        <div class="input-group">
+            <input type="password" id="password" placeholder="Enter password">
+        </div>
+        <button class="login-btn" onclick="login()">Login</button>
+    </div>
+</div>
+
+<!-- MAIN SITE -->
+<div id="mainSite" style="display:none">
+
+    <div class="navbar">
+        <div class="logo">WebStore</div>
+        <input type="text" class="search-box" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+        <div class="cart">Cart: <span id="cartCount">0</span></div>
+    </div>
+
+    <div class="hero">
+        <h1>Shop Smart.Shop Stylish.</h1>
+        <p>Modern UI E-Commerce Frontend</p>
+    </div>
+
+    <div class="products" id="productList">
+
+        <!-- 12 PRODUCTS -->
+
+        <div class="product-card"><img src="laptop.jpg"><h3>Laptop</h3><p class="price">$799</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+        <div class="product-card"><img src="phone.jpg"><h3>Smartphone</h3><p class="price">$699</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+        <div class="product-card"><img src="earbuds.jpg"><h3>Wireless Earbuds</h3><p class="price">$129</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+        <div class="product-card"><img src="shoes.jpg"><h3>Running Shoes</h3><p class="price">$599</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+        <div class="product-card"><img src="shirt.jpg"><h3>Men Casual Shirt</h3><p class="price">$50</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+        <div class="product-card"><img src="dress.jpg"><h3>Women Dress</h3><p class="price">$50</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+        <div class="product-card"><img src="kids dress.jpg"><h3>Kids Dress</h3><p class="price">$35</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+        <div class="product-card"><img src="makeup.jpg"><h3>Make-up Kit</h3><p class="price">$100</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+        <!-- 8 EXTRA PRODUCTS -->
+
+        <div class="product-card"><img src="lamp.jpg"><h3>Mordern Lamp</h3><p class="price">$299</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+        <div class="product-card"><img src="home.jpg"><h3>Home Decors</h3><p class="price">$399</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+        <div class="product-card"><img src="wall art.jpg"><h3>Wall Art</h3><p class="price">$599</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+        <div class="product-card"><img src="crockery.jpg"><h3>Crockery Sets</h3><p class="price">$499</p><button class="add-btn" onclick="addToCart()">Add to Cart</button></div>
+
+    </div>
+
+</div>
+
+<script>
+let cart = 0;
+
+function login(){
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if(email && password){
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("mainSite").style.display="block";
+    }else{
+        alert("Please enter valid credentials");
+    }
+}
+
+function addToCart(){
+    cart++;
+    document.getElementById("cartCount").innerText = cart;
+}
+
+function searchProducts(){
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll(".product-card");
+
+    cards.forEach(card=>{
+        let title = card.querySelector("h3").innerText.toLowerCase();
+        if(title.includes(input)){
+            card.style.display="block";
+        }else{
+            card.style.display="none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
